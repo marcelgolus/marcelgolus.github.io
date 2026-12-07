@@ -1,0 +1,4 @@
+# Source CV with private data (phone, date of birth) - never publish
+*.pdf
+.DS_Store
+.claude/

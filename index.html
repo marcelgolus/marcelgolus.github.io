@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marcel Golus — Senior DevSecOps &amp; Cloud / AI Security Engineer</title>
+<meta name="description" content="Senior DevSecOps Engineer: AWS cloud security, secure landing zones, SSDLC, compliance (PCI DSS, SOC 2, HIPAA) and AI / LLM security testing.">
+<style>
+  :root {
+    --bg: #0b0f14;
+    --panel: #11171f;
+    --panel-2: #151c26;
+    --line: #223041;
+    --text: #d7dee8;
+    --muted: #8b98a9;
+    --accent: #3ddc97;
+    --accent-2: #4cc2ff;
+    --warn: #ffb454;
+    --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background:
+      radial-gradient(1200px 600px at 85% -10%, rgba(76,194,255,.08), transparent 60%),
+      radial-gradient(900px 500px at -10% 10%, rgba(61,220,151,.07), transparent 60%),
+      var(--bg);
+    color: var(--text);
+    font: 15px/1.6 var(--sans);
+  }
+  a { color: var(--accent-2); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 40px 24px 64px; }
+
+  /* ---------- header ---------- */
+  header.hero {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: linear-gradient(180deg, var(--panel-2), var(--panel));
+    overflow: hidden;
+  }
+  .titlebar {
+    display: flex; align-items: center; gap: 8px;
+    padding: 10px 16px; border-bottom: 1px solid var(--line);
+    font: 12px var(--mono); color: var(--muted);
+  }
+  .dot { width: 11px; height: 11px; border-radius: 50%; background: #3a4656; }
+  .dot.r { background: #ff5f57; } .dot.y { background: #febc2e; } .dot.g { background: #28c840; }
+  .titlebar span.path { margin-left: 10px; }
+  .hero-body { padding: 28px 32px 30px; }
+  .prompt { font: 13px var(--mono); color: var(--muted); margin: 0 0 6px; }
+  .prompt b { color: var(--accent); font-weight: 600; }
+  h1 { margin: 0; font-size: 40px; line-height: 1.15; letter-spacing: -.02em; color: #fff; }
+  .role {
+    margin: 8px 0 0; font: 600 16px var(--mono); color: var(--accent);
+  }
+  .role .sep { color: var(--muted); font-weight: 400; }
+  .cursor { display: inline-block; width: 9px; height: 1.05em; background: var(--accent); vertical-align: -2px; margin-left: 4px; animation: blink 1.1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .cursor { animation: none; } }
+  .tagline { margin: 16px 0 0; max-width: 780px; color: var(--text); font-size: 16px; }
+  .contact {
+    display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 18px;
+    font: 13px var(--mono); color: var(--muted);
+  }
+  .contact a, .contact span { color: var(--text); }
+  .contact i { font-style: normal; color: var(--accent); margin-right: 6px; }
+
+  .stats {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid var(--line);
+  }
+  .stat { padding: 16px 20px; border-right: 1px solid var(--line); }
+  .stat:last-child { border-right: 0; }
+  .stat .k { font: 700 19px var(--mono); color: #fff; }
+  .stat .v { font-size: 12.5px; color: var(--muted); }
+
+  /* ---------- layout ---------- */
+  .grid { display: grid; grid-template-columns: 1fr 310px; gap: 28px; margin-top: 28px; align-items: start; }
+  section { margin-bottom: 30px; }
+  h2 {
+    font: 600 13px var(--mono); text-transform: uppercase; letter-spacing: .12em;
+    color: var(--accent); margin: 0 0 14px; display: flex; align-items: center; gap: 10px;
+  }
+  h2::before { content: "//"; color: var(--muted); }
+  h2::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+
+  .card {
+    border: 1px solid var(--line); border-radius: 12px; background: var(--panel);
+    padding: 20px 22px;
+  }
+  p { margin: 0 0 10px; }
+
+  /* ---------- experience ---------- */
+  .job { position: relative; padding-left: 22px; margin-bottom: 26px; }
+  .job::before {
+    content: ""; position: absolute; left: 4px; top: 10px; bottom: -22px; width: 1px; background: var(--line);
+  }
+  .job:last-child::before { display: none; }
+  .job::after {
+    content: ""; position: absolute; left: 0; top: 6px; width: 9px; height: 9px; border-radius: 50%;
+    background: var(--bg); border: 2px solid var(--accent);
+  }
+  .job-head { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: baseline; }
+  .job h3 { margin: 0; font-size: 18px; color: #fff; }
+  .job .org { color: var(--accent-2); font-weight: 600; }
+  .dates { font: 12.5px var(--mono); color: var(--muted); white-space: nowrap; }
+  .job .intro { color: var(--muted); margin: 6px 0 12px; }
+
+  .eng {
+    border: 1px solid var(--line); border-left: 3px solid var(--accent-2);
+    border-radius: 10px; background: var(--panel); padding: 14px 18px; margin: 12px 0;
+  }
+  .eng.highlight { border-left-color: var(--accent); background: linear-gradient(90deg, rgba(61,220,151,.06), var(--panel) 40%); }
+  .eng-head { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; align-items: baseline; }
+  .eng h4 { margin: 0; font-size: 15.5px; color: #fff; }
+  .eng .client { color: var(--muted); font-size: 13.5px; }
+  .badge {
+    display: inline-block; font: 600 11px var(--mono); letter-spacing: .04em;
+    color: var(--accent); border: 1px solid rgba(61,220,151,.35); background: rgba(61,220,151,.08);
+    padding: 1px 7px; border-radius: 999px; margin-left: 6px; vertical-align: 2px;
+  }
+  ul { margin: 8px 0 0; padding-left: 18px; }
+  li { margin: 4px 0; }
+  li::marker { color: var(--accent); }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .tag {
+    font: 11.5px var(--mono); color: var(--text); background: #0e141b;
+    border: 1px solid var(--line); border-radius: 6px; padding: 2px 8px;
+  }
+
+  /* ---------- sidebar ---------- */
+  aside .card { margin-bottom: 18px; }
+  aside h2 { font-size: 12px; }
+  .skill-group { margin-bottom: 14px; }
+  .skill-group:last-child { margin-bottom: 0; }
+  .skill-group .label { font: 600 12px var(--mono); color: var(--muted); margin-bottom: 6px; }
+  .cert { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 10px; }
+  .cert:last-child { margin-bottom: 0; }
+  .cert .ico {
+    flex: none; width: 26px; height: 26px; border-radius: 6px; display: grid; place-items: center;
+    background: rgba(255,180,84,.1); border: 1px solid rgba(255,180,84,.35); color: var(--warn); font: 700 11px var(--mono);
+  }
+  .cert b { display: block; color: #fff; font-size: 14px; font-weight: 600; }
+  .cert small { color: var(--muted); }
+  .focus li { margin: 6px 0; }
+  .edu b { color: #fff; display: block; }
+  .edu small { color: var(--muted); display: block; margin-bottom: 10px; }
+
+  footer { margin-top: 10px; color: var(--muted); font-size: 11.5px; border-top: 1px solid var(--line); padding-top: 14px; }
+  .print-only { display: none; }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 900px) {
+    .grid { grid-template-columns: 1fr; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .stat:nth-child(2) { border-right: 0; }
+    .stat:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+  }
+  @media (max-width: 560px) {
+    h1 { font-size: 30px; }
+    .hero-body { padding: 22px 20px; }
+    .wrap { padding: 20px 14px 40px; }
+  }
+
+  /* ---------- print / PDF (light, ATS-friendly) ---------- */
+  @media print {
+    @page { size: A4; margin: 14mm 13mm; }
+    :root { --bg:#fff; --panel:#fff; --panel-2:#fff; --line:#d5dbe3; --text:#1b2430; --muted:#5b6878; --accent:#0a7d55; --accent-2:#0b5fa5; --warn:#a15c00; }
+    body { background: #fff; font-size: 10.5pt; }
+    .wrap { padding: 0; max-width: none; }
+    .titlebar, .cursor { display: none; }
+    header.hero { border: 0; background: none; }
+    .hero-body { padding: 0 0 10px; }
+    h1, .job h3, .eng h4, .cert b, .edu b, .stat .k { color: #000; }
+    .stats { border: 1px solid var(--line); border-radius: 8px; }
+    .grid { grid-template-columns: 1fr 230px; gap: 18px; margin-top: 14px; }
+    .eng, .card, .tag { background: #fff; }
+    .eng.highlight { background: #fff; }
+    .eng, .cert, .skill-group { break-inside: avoid; }
+    .job::after { background: #fff; }
+    a { color: inherit; }
+    .print-only { display: block; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="titlebar" aria-hidden="true">
+      <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+      <span class="path">~/security/marcel-golus — zsh</span>
+    </div>
+    <div class="hero-body">
+      <p class="prompt"><b>marcel@sec</b>:~$ whoami</p>
+      <h1>Marcel Golus</h1>
+      <p class="role">Senior DevSecOps Engineer <span class="sep">|</span> Cloud &amp; AI Security<span class="cursor" aria-hidden="true"></span></p>
+      <p class="tagline">
+        Security engineer with 12+ years in IT. I build secure AWS foundations, put security controls into CI/CD,
+        and break AI and LLM platforms before attackers do. I have guided clients through
+        <strong>PCI DSS</strong>, <strong>SOC 2</strong> and <strong>HIPAA</strong>-driven assessments, and I turn findings into
+        controls written as code.
+      </p>
+      <div class="contact">
+        <a href="mailto:marcel.golus@icloud.com"><i>@</i>marcel.golus@icloud.com</a>
+        <span><i>⌖</i>Warsaw, Poland · Remote / Hybrid</span>
+        <!-- <a href="https://www.linkedin.com/in/YOUR-HANDLE"><i>in</i>linkedin.com/in/YOUR-HANDLE</a> -->
+        <!-- <a href="https://github.com/YOUR-HANDLE"><i>gh</i>github.com/YOUR-HANDLE</a> -->
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="k">12+ yrs</div><div class="v">IT, DevOps &amp; security engineering</div></div>
+      <div class="stat"><div class="k">AWS</div><div class="v">Certified Security – Specialty</div></div>
+      <div class="stat"><div class="k">PCI · SOC 2 · HIPAA</div><div class="v">Compliance-driven security work</div></div>
+      <div class="stat"><div class="k">AI / LLM</div><div class="v">Adversarial testing of AI platforms</div></div>
+    </div>
+  </header>
+
+  <div class="grid">
+    <main>
+
+      <section>
+        <h2>Profile</h2>
+        <div class="card">
+          <p>
+            Hands-on security engineer working where cloud infrastructure, delivery pipelines and compliance meet.
+            At SoftServe's Critical Services (cybersecurity) practice I lead security work for enterprise clients:
+            I design AWS landing zones that are secure by default, run cloud and Kubernetes security assessments,
+            add SSDLC tooling to Terraform and GitHub/GitLab pipelines, and now test AI platforms for prompt injection
+            and data leaks through connectors and tools.
+          </p>
+          <p style="margin:0">
+            My background is in infrastructure: networks, Linux, virtualization and backups. That lets me
+            fix the root cause of a finding as well as report it. I explain risk in business terms and turn
+            it into controls that pass an audit.
+          </p>
+        </div>
+      </section>
+
+      <section>
+        <h2>Experience</h2>
+
+        <div class="job">
+          <div class="job-head">
+            <h3>Senior DevSecOps Engineer · <span class="org">SoftServe</span></h3>
+            <span class="dates">02/2021 — Present</span>
+          </div>
+          <p class="intro">Critical Services (Cybersecurity) practice. Security engineering and consulting for enterprise clients in the U.S. and Europe.</p>
+
+          <div class="eng highlight">
+            <div class="eng-head">
+              <h4>AI Security Testing <span class="badge">CURRENT</span></h4>
+              <span class="dates">2025 — Present</span>
+            </div>
+            <div class="client">Fortune 200 U.S. energy company</div>
+            <ul>
+              <li>Lead adversarial security testing of enterprise AI and LLM platforms before and after go-live, with focus on <strong>data protection and preventing data leaks</strong>.</li>
+              <li>Pentest AI connectors and tool integrations (enterprise data sources, plugins, agent tools) for broken access control, excessive agency, over-broad permissions and data exposure across tenants or users.</li>
+              <li>Run <strong>direct and indirect prompt injection</strong>, jailbreak and system-prompt extraction attacks, plus attacks that make the model reveal sensitive data, against the LLMs in use.</li>
+              <li>Map findings to the <strong>OWASP Top 10 for LLM Applications</strong> and <strong>MITRE ATLAS</strong>, and give engineering teams prioritized fixes and guardrail recommendations.</li>
+            </ul>
+            <div class="tags"><span class="tag">LLM security</span><span class="tag">Prompt injection</span><span class="tag">AI red teaming</span><span class="tag">Data exfiltration</span><span class="tag">OWASP LLM Top 10</span><span class="tag">MITRE ATLAS</span><span class="tag">Burp Suite Pro</span></div>
+          </div>
+
+          <div class="eng">
+            <div class="eng-head">
+              <h4>Recurring AWS Security Assessments (HIPAA)</h4>
+            </div>
+            <div class="client">U.S. healthcare company</div>
+            <ul>
+              <li>Run regular AWS security assessments against <strong>HIPAA Security Rule</strong> safeguards: identity and access, encryption, logging, network exposure and backups.</li>
+              <li>Write risk-rated reports with remediation roadmaps and follow fixes through to closure between assessment cycles.</li>
+            </ul>
+            <div class="tags"><span class="tag">HIPAA</span><span class="tag">AWS Security Hub</span><span class="tag">AWS Config</span><span class="tag">IAM</span><span class="tag">KMS</span></div>
+          </div>
+
+          <div class="eng">
+            <div class="eng-head">
+              <h4>NextGen Platform: Cloud Security &amp; SSDLC</h4>
+            </div>
+            <div class="client">Online technology-skills learning platform</div>
+            <ul>
+              <li>Performed an AWS security assessment of the next-generation platform and prioritized the risks found.</li>
+              <li>Added SSDLC controls to <strong>Terraform Cloud</strong> and <strong>GitHub</strong> workflows: IaC scanning, container and dependency scanning, and <strong>Sentinel</strong> policy-as-code guardrails.</li>
+            </ul>
+            <div class="tags"><span class="tag">SSDLC</span><span class="tag">Terraform Cloud</span><span class="tag">Sentinel</span><span class="tag">GitHub Actions</span><span class="tag">Checkov</span><span class="tag">Trivy</span></div>
+          </div>
+
+          <div class="eng">
+            <div class="eng-head">
+              <h4>AWS Control Tower Landing Zone Security</h4>
+            </div>
+            <div class="client">Global networking &amp; cloud-managed IT vendor</div>
+            <ul>
+              <li>Deployed and configured AWS security services across an <strong>AWS Control Tower</strong> landing zone: Security Hub, GuardDuty, Config, CloudTrail and preventive guardrails (SCPs).</li>
+              <li>Centralized security findings and logs in dedicated security and log-archive accounts.</li>
+            </ul>
+            <div class="tags"><span class="tag">Control Tower</span><span class="tag">AWS Organizations</span><span class="tag">SCP</span><span class="tag">GuardDuty</span><span class="tag">Security Hub</span></div>
+          </div>
+
+          <div class="eng">
+            <div class="eng-head">
+              <h4>Secure AWS Landing Zone &amp; PCI DSS Readiness</h4>
+            </div>
+            <div class="client">Enterprise clients (payments / regulated industries)</div>
+            <ul>
+              <li>Built a secure multi-account AWS landing zone from scratch with <strong>Terraform</strong> and secure <strong>GitLab CI/CD</strong>, then migrated existing workloads into the new AWS Organization.</li>
+              <li>Set up a central security account with Security Hub, Config, CloudTrail, GuardDuty, Inspector, SCPs, KMS, IAM Identity Center (SSO) and Secrets Manager.</li>
+              <li>Built a central <strong>SIEM on Amazon OpenSearch</strong> with real-time Slack alerting through webhooks. Logs are shipped through Kinesis and CloudWatch into a single log-hub account.</li>
+              <li>Prepared environments for <strong>PCI DSS</strong> audits and the certification passed. Also ran AWS and <strong>Kubernetes</strong> security assessments and enforced <strong>Terraform Sentinel</strong> policies.</li>
+            </ul>
+            <div class="tags"><span class="tag">Terraform</span><span class="tag">GitLab CI</span><span class="tag">OpenSearch SIEM</span><span class="tag">Kinesis</span><span class="tag">PCI DSS</span><span class="tag">Kubernetes</span></div>
+          </div>
+        </div>
+
+        <div class="job">
+          <div class="job-head">
+            <h3>DevOps / Security Engineer · <span class="org">Webellian</span></h3>
+            <span class="dates">06/2014 — 02/2021</span>
+          </div>
+          <p class="intro">Remote, for Allianz Global Assistance (Paris). Member of the DevOps team accountable for the platform's security and compliance.</p>
+          <ul>
+            <li>Led the platform's <strong>PCI DSS</strong> work. The annual certification passed every year: vulnerability management, PCI scans with <strong>Qualys</strong>, patching and change tracking.</li>
+            <li>Designed a secure network architecture from scratch and built AWS environments with EC2, RDS, SQS, SES, ALB, S3, CloudFront and Lambda.</li>
+            <li>Wrote and maintained <strong>Terraform</strong> modules and automated the platform end to end with <strong>Ansible</strong> and CI/CD.</li>
+            <li>Ran RHEL/CentOS and Windows workloads on VMware vSphere and AWS. Built Icinga2 monitoring (with Dynatrace and Site24x7) and backups on Veeam and NetBackup.</li>
+          </ul>
+        </div>
+
+        <div class="job">
+          <div class="job-head">
+            <h3>Support Engineer L1 → L2 · <span class="org">CFT Polska</span></h3>
+            <span class="dates">01/2013 — 06/2014</span>
+          </div>
+          <p class="intro">On site for Allianz Poland, Bydgoszcz.</p>
+          <ul>
+            <li>Gave L2 support for application servers (JBoss, Tomcat): troubleshooting, tuning, stress tests and Bash automation.</li>
+            <li>Gave L1/L2 support for Windows products and tested releases, reporting defects to back-line engineering.</li>
+          </ul>
+        </div>
+      </section>
+
+      <footer class="print-only">
+        I agree to the processing of my personal data for the purposes of the recruitment process, in accordance with Regulation (EU) 2016/679 (GDPR).
+      </footer>
+    </main>
+
+    <aside>
+      <section>
+        <h2>Focus</h2>
+        <div class="card">
+          <ul class="focus" style="margin:0">
+            <li>AI / LLM security testing</li>
+            <li>AWS cloud security architecture</li>
+            <li>Secure landing zones (Control Tower)</li>
+            <li>DevSecOps &amp; SSDLC in CI/CD</li>
+            <li>Security assessments &amp; compliance</li>
+            <li>SIEM, logging &amp; detection</li>
+          </ul>
+        </div>
+      </section>
+
+      <section>
+        <h2>Certifications</h2>
+        <div class="card">
+          <div class="cert"><div class="ico">AWS</div><div><b>Security – Specialty</b><small>Amazon Web Services</small></div></div>
+          <div class="cert"><div class="ico">AWS</div><div><b>SysOps Administrator – Associate</b><small>Amazon Web Services</small></div></div>
+          <div class="cert"><div class="ico">AWS</div><div><b>Cloud Practitioner</b><small>Amazon Web Services</small></div></div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Toolchain</h2>
+        <div class="card">
+          <div class="skill-group">
+            <div class="label">AppSec &amp; Offensive</div>
+            <div class="tags"><span class="tag">Burp Suite Pro</span><span class="tag">Kali Linux</span><span class="tag">Nessus</span><span class="tag">Qualys</span><span class="tag">Prompt-injection testing</span></div>
+          </div>
+          <div class="skill-group">
+            <div class="label">Cloud Security</div>
+            <div class="tags"><span class="tag">Security Hub</span><span class="tag">GuardDuty</span><span class="tag">Inspector</span><span class="tag">AWS Config</span><span class="tag">AWS WAF / Firewall</span><span class="tag">KMS</span><span class="tag">SCP</span><span class="tag">Orca Security</span></div>
+          </div>
+          <div class="skill-group">
+            <div class="label">DevSecOps / IaC</div>
+            <div class="tags"><span class="tag">Terraform</span><span class="tag">Terraform Cloud</span><span class="tag">Sentinel</span><span class="tag">Checkov</span><span class="tag">Trivy</span><span class="tag">GitHub</span><span class="tag">GitLab CI</span><span class="tag">Azure DevOps</span><span class="tag">Jenkins</span><span class="tag">Ansible</span></div>
+          </div>
+          <div class="skill-group">
+            <div class="label">Detection &amp; Logging</div>
+            <div class="tags"><span class="tag">OpenSearch SIEM</span><span class="tag">Splunk</span><span class="tag">ELK</span><span class="tag">CloudWatch</span><span class="tag">Kinesis</span><span class="tag">Rapid7</span></div>
+          </div>
+          <div class="skill-group">
+            <div class="label">Platforms</div>
+            <div class="tags"><span class="tag">AWS</span><span class="tag">Kubernetes</span><span class="tag">Docker</span><span class="tag">RHEL / Amazon Linux</span><span class="tag">VMware vSphere</span></div>
+          </div>
+          <div class="skill-group">
+            <div class="label">Scripting</div>
+            <div class="tags"><span class="tag">Python</span><span class="tag">Bash</span><span class="tag">HCL</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Frameworks</h2>
+        <div class="card">
+          <div class="tags" style="margin:0"><span class="tag">PCI DSS</span><span class="tag">SOC 2</span><span class="tag">HIPAA</span><span class="tag">CIS AWS Benchmark</span><span class="tag">AWS Well-Architected (Security)</span><span class="tag">OWASP LLM Top 10</span><span class="tag">MITRE ATLAS</span></div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Education</h2>
+        <div class="card edu">
+          <b>M.Sc. Applied Computer Science</b>
+          <small>University of Łódź · 2011–2013 · Computer networks</small>
+          <b>B.Eng. Computer Science</b>
+          <small style="margin-bottom:0">Kazimierz Wielki University · 2007–2011</small>
+        </div>
+      </section>
+
+      <section>
+        <h2>Languages</h2>
+        <div class="card">
+          <div class="skill-group"><div class="label">Polish: native</div></div>
+          <div class="skill-group"><div class="label">English: professional working (B2)</div></div>
+        </div>
+      </section>
+    </aside>
+  </div>
+</div>
+</body>
+</html>
