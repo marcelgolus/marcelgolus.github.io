@@ -6,7 +6,7 @@
 
 `AWS Security` · `DevSecOps / SSDLC` · `AI / LLM Security Testing` · `PCI DSS · SOC 2 · HIPAA`
 
-📍 Warsaw, Poland · Remote / Hybrid  ·  ✉️ [marcel.golus@icloud.com](mailto:marcel.golus@icloud.com)
+📍 Warsaw, Poland · Remote / Hybrid  ·  ✉️ [marcel.golus@icloud.com](mailto:marcel.golus@icloud.com)  ·  💼 [LinkedIn](https://www.linkedin.com/in/marcel-golus-459253a7/)
 
 **[▶ View the full interactive CV](https://marcelgolus.github.io/)**
 
