@@ -8,7 +8,7 @@
 
 📍 Warsaw, Poland · Remote / Hybrid  ·  ✉️ [marcel.golus@icloud.com](mailto:marcel.golus@icloud.com)  ·  💼 [LinkedIn](https://www.linkedin.com/in/marcel-golus-459253a7/)
 
-**[▶ View the full interactive CV](https://marcelgolus.github.io/)**
+**[▶ View the full interactive CV](https://marcelgolus.github.io/)**  ·  **[⬇ Download PDF](./Marcel_Golus_CV.pdf)**
 
 </div>
 

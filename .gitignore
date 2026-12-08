@@ -2,3 +2,6 @@
 *.pdf
 .DS_Store
 .claude/
+
+# ...except the published CV (no private data)
+!Marcel_Golus_CV.pdf

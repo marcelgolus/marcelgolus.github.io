@@ -151,6 +151,9 @@
 
   footer { margin-top: 10px; color: var(--muted); font-size: 11.5px; border-top: 1px solid var(--line); padding-top: 14px; }
   .print-only { display: none; }
+  .contact a.dl { color: var(--bg); background: var(--accent); padding: 1px 10px; border-radius: 6px; font-weight: 600; }
+  .contact a.dl i { color: var(--bg); }
+  .contact a.dl:hover { text-decoration: none; filter: brightness(1.1); }
 
   /* ---------- responsive ---------- */
   @media (max-width: 900px) {
@@ -182,6 +185,7 @@
     .job::after { background: #fff; }
     a { color: inherit; }
     .print-only { display: block; }
+    .no-print { display: none !important; }
 
     /* compact print density: target 2 A4 pages */
     body { font-size: 8.6pt; line-height: 1.38; }
@@ -257,6 +261,7 @@
         <span><i>⌖</i>Warsaw, Poland · Remote / Hybrid</span>
         <a href="https://www.linkedin.com/in/marcel-golus-459253a7/"><i>in</i>linkedin.com/in/marcel-golus</a>
         <a href="https://github.com/marcelgolus"><i>gh</i>github.com/marcelgolus</a>
+        <a class="dl no-print" href="Marcel_Golus_CV.pdf" download><i>↓</i>Download PDF</a>
       </div>
     </div>
     <div class="stats">
