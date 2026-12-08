@@ -179,10 +179,58 @@
     .grid { grid-template-columns: 1fr 230px; gap: 18px; margin-top: 14px; }
     .eng, .card, .tag { background: #fff; }
     .eng.highlight { background: #fff; }
-    .eng, .cert, .skill-group { break-inside: avoid; }
     .job::after { background: #fff; }
     a { color: inherit; }
     .print-only { display: block; }
+
+    /* compact print density: target 2 A4 pages */
+    body { font-size: 8.6pt; line-height: 1.38; }
+    h1 { font-size: 22pt; }
+    .prompt { font-size: 7.5pt; margin-bottom: 2px; }
+    .role { font-size: 10.5pt; margin-top: 3px; }
+    .tagline { font-size: 9pt; margin-top: 6px; max-width: none; }
+    .contact { font-size: 7.8pt; margin-top: 6px; gap: 2px 16px; }
+    .hero-body { padding: 0 0 8px; }
+    .stats { grid-template-columns: repeat(4, 1fr); }
+    .stat { padding: 5px 10px; border-bottom: 0 !important; border-right: 1px solid var(--line) !important; }
+    .stat:last-child { border-right: 0 !important; }
+    .stat .k { font-size: 10.5pt; }
+    .stat .v { font-size: 7.3pt; }
+    .grid { grid-template-columns: 1fr 190px; gap: 16px; margin-top: 10px; }
+    section { margin-bottom: 10px; }
+    h2 { font-size: 7.8pt; margin-bottom: 6px; break-after: avoid; }
+    aside h2 { font-size: 7.4pt; }
+    .card { border: 0; border-radius: 0; padding: 0; }
+    main .card { border-left: 2px solid var(--line); padding-left: 10px; }
+    p { margin-bottom: 5px; }
+    .job { margin-bottom: 10px; padding-left: 16px; }
+    .job::before { bottom: -10px; }
+    .job::after { top: 4px; }
+    .job h3 { font-size: 10.5pt; }
+    .dates { font-size: 7.5pt; }
+    .job .intro { margin: 1px 0 4px; }
+    .eng { padding: 5px 10px 6px; margin: 5px 0; border-radius: 6px; }
+    .eng h4 { font-size: 9.3pt; }
+    .eng .client { font-size: 8pt; }
+    .badge { font-size: 6.5pt; padding: 0 5px; }
+    ul { margin-top: 3px; padding-left: 14px; }
+    li { margin: 1.5px 0; }
+    .tags { gap: 3px; margin-top: 4px; }
+    .tag { font-size: 6.8pt; padding: 0 5px; border-radius: 4px; }
+    aside .card { margin-bottom: 0; }
+    .skill-group { margin-bottom: 6px; }
+    .skill-group .label { font-size: 7.3pt; margin-bottom: 3px; }
+    .cert { margin-bottom: 5px; gap: 7px; }
+    .cert .ico { width: 20px; height: 20px; font-size: 6.5pt; border-radius: 4px; }
+    .cert b { font-size: 8.4pt; }
+    .focus li { margin: 2px 0; }
+    .edu small { margin-bottom: 5px; }
+    .eng-head, .job-head { break-inside: avoid; break-after: avoid; }
+    .cert, .skill-group, .eng { break-inside: avoid; }
+    aside .focus-section { display: none; } /* repeats the profile; keeps the sidebar on page 1 */
+    .prompt { padding-left: 1px; }
+    li { break-inside: avoid; }
+    footer { font-size: 6.8pt; padding-top: 6px; margin-top: 4px; }
   }
 </style>
 </head>
@@ -349,7 +397,7 @@
     </main>
 
     <aside>
-      <section>
+      <section class="focus-section">
         <h2>Focus</h2>
         <div class="card">
           <ul class="focus" style="margin:0">
